@@ -18,6 +18,27 @@ Please read our [Contribution Guide](https://simp.readthedocs.io/en/stable/contr
 This module sets up a DHCP server. The configuration is primarily pulled from a
 SIMP ``rsync`` server.
 
+## Turning `dhcp::dhcpd::syslog` off with simp/rsyslog 11
+
+simp/rsyslog 11 only purges `/etc/rsyslog.simp.d` when
+`rsyslog::config::purge_rule_dir` is `true`, which the `simp:defaults` profile
+sets. Without the purge, setting `dhcp::dhcpd::syslog` back to `false` leaves
+the rule this module wrote (`99_simp_local/XX_dhcpd.conf`) in place, and
+rsyslog keeps writing dhcpd messages to the dhcpd log file.
+
+To remove it, declare it absent in Hiera:
+
+```yaml
+rsyslog::rules:
+  '99_simp_local/XX_dhcpd.conf':
+    ensure: absent
+```
+
+This only takes effect on nodes where the `rsyslog` class is still in the
+catalog, for example through `simp_rsyslog`. Elsewhere, delete the file by
+hand. rsyslog reads the change at its next restart, unless
+`rsyslog::restart_on_change` or the rsyslog service parameters are set.
+
 ## Reference
 
 Plesae see [REFERENCE.md](./REFERENCE.md) for a full reference.
