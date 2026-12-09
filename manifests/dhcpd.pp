@@ -41,7 +41,7 @@ class dhcp::dhcpd (
   String[1]            $package_name, # In module data
   Optional[String[1]]  $dhcpd_conf        = undef,
   Boolean              $enable_data_rsync = true,
-  String[1]            $rsync_source      = "dhcpd_${facts['environment']}_${facts['os']['name']}/dhcpd.conf",
+  String[1]            $rsync_source      = "dhcpd_${server_facts['environment']}_${facts['os']['name']}/dhcpd.conf",
   String[1]            $rsync_server      = simplib::lookup('simp_options::rsync::server', { 'default_value' => '127.0.0.1' }),
   Variant[
     Integer[0],
@@ -129,8 +129,8 @@ class dhcp::dhcpd (
 
     $_downcase_os_name = downcase($facts['os']['name'])
     rsync { 'dhcpd':
-      user      => "dhcpd_rsync_${facts['environment']}_${_downcase_os_name}",
-      password  => simplib::passgen("dhcpd_rsync_${facts['environment']}_${_downcase_os_name}"),
+      user      => "dhcpd_rsync_${server_facts['environment']}_${_downcase_os_name}",
+      password  => simplib::passgen("dhcpd_rsync_${server_facts['environment']}_${_downcase_os_name}"),
       server    => $rsync_server,
       timeout   => $rsync_timeout,
       source    => $rsync_source,

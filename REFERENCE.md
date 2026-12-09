@@ -82,7 +82,7 @@ Data type: `String[1]`
 The rsync source path, relative to the module on the rsync server,
 from which to pull the DHCPD configuration
 
-Default value: `"dhcpd_${facts['environment']}_${facts['os']['name']}/dhcpd.conf"`
+Default value: `"dhcpd_${server_facts['environment']}_${facts['os']['name']}/dhcpd.conf"`
 
 ##### <a name="-dhcp--dhcpd--rsync_server"></a>`rsync_server`
 
